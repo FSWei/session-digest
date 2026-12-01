@@ -1,0 +1,14 @@
+{
+ "_comment": "复制成 config.json 后改。所有键都可省略，省略即用 core/digest_core/config.py 的 DEFAULTS。窗口/条数/去重阈值只在这里定义一次，两个适配器都读它。",
+ "enabled": true,
+ "window_hours": 6,
+ "interval_minutes": 30,
+ "timer_min_gap_minutes": 5,
+ "exclude_chat_ids": [],
+ "max_sessions": 8,
+ "max_messages_per_session": 12,
+ "history_enabled": true,
+ "history_keep_days": 90,
+ "dedupe_ratio": 0.75,
+ "archive_keep_days": 0
+}

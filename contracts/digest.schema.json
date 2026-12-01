@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chipspark/session-digest/contracts/digest.schema.json",
+  "title": "session-digest snapshot (v2)",
+  "description": "当前摘要快照 state/digest.json。只读消费方（chitchat / persona-engine / 任何宿主）依赖这个形状。字段长度上限由 core clip 规则保证，schema 只是最后一道校验。",
+  "type": "object",
+  "required": ["v", "updated_at", "window_hours", "summary", "projects", "mood", "sessions", "session_count", "reason"],
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 2,
+      "description": "契约版本。v2 = 本文件描述的形状；v1 为历史分天归档时代。"
+    },
+    "updated_at": {
+      "type": "string",
+      "description": "写入时刻，本地时间 ISO8601（秒精度，无时区后缀），例：2026-12-01T20:35:01"
+    },
+    "window_hours": {
+      "type": "number",
+      "description": "本次统计窗口（小时）"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 161,
+      "description": "一句话『他最近在忙什么』，第三人称。提示词要求 <=100 字；写入前 clip 到 160 字符再补一个省略号，所以上限是 161。"
+    },
+    "projects": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "涉及的项目/主题，最多 3 个，每项 <=30 字符",
+      "items": { "type": "string", "maxLength": 30 }
+    },
+    "mood": {
+      "type": "string",
+      "maxLength": 10,
+      "description": "忙碌/放松/焦虑/平常 之类，<=10 字符"
+    },
+    "sessions": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "会话明细，最多 8 条",
+      "items": {
+        "type": "object",
+        "required": ["chat_type", "title", "gist"],
+        "additionalProperties": false,
+        "properties": {
+          "chat_type": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "hermes: dm/group；dsh: session（DSH 无 dm/group 概念）"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "会话标题，提示词要求 <=20 字"
+          },
+          "gist": {
+            "type": "string",
+            "maxLength": 91,
+            "description": "该会话在聊什么，只写主题不写原文。提示词要求 <=40 字；写入前 clip 到 90 字符再补省略号，所以上限是 91。"
+          }
+        }
+      }
+    },
+    "session_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "本次实际纳入的会话数（不是选中的候选数）"
+    },
+    "reason": {
+      "type": "string",
+      "enum": ["timer", "session-end", "turn-end", "manual", "cron"],
+      "description": "触发来源"
+    }
+  }
+}

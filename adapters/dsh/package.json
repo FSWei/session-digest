@@ -1,0 +1,33 @@
+{
+    "name":  "@chipspark/dsh-plugin-session-digest",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "Cross-session digest for DeepSeek Harness: reads DSH session logs read-only, summarizes them through the host\u0027s native ctx.llm, and keeps one digest.json shared with the Hermes adapter.",
+    "type":  "module",
+    "main":  "index.js",
+    "exports":  {
+                    ".":  "./index.js"
+                },
+    "files":  [
+                  "index.js",
+                  "lib",
+                  "bin",
+                  "cordis.patch.yml",
+                  "docs"
+              ],
+    "engines":  {
+                    "node":  "\u003e=22.15"
+                },
+    "scripts":  {
+                    "check":  "node --check index.js \u0026\u0026 node --check lib/digest-run.js \u0026\u0026 node --check lib/dsh-sessions.js \u0026\u0026 node --check lib/zstd-frames.js \u0026\u0026 node --check lib/core-bridge.js \u0026\u0026 node --check lib/llm.js \u0026\u0026 node --check lib/config.js",
+                    "test":  "node --test test/fake-ctx.test.mjs"
+                },
+    "license":  "MIT",
+    "dsh":  {
+                "manifestVersion":  1,
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           }
+            },
+    "author":  "Chipspark"
+}

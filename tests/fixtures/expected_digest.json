@@ -1,0 +1,13 @@
+{
+  "_comment": "两端必须产出的同一份快照（去掉 updated_at/reason 这些易变字段）。Python core 测试与 DSH Node 测试都比对这份。",
+  "v": 2,
+  "window_hours": 6,
+  "summary": "他在把 session-digest 插件拆成宿主无关内核加两个适配器，同时盯着 STM32 小车的电调参数。",
+  "projects": ["session-digest", "STM32 小车", "DSH"],
+  "mood": "忙碌",
+  "sessions": [
+    { "chat_type": "dm", "title": "双端插件改造", "gist": "拆分 core 与适配器" },
+    { "chat_type": "group", "title": "STM32 小车", "gist": "调参与等打印件" }
+  ],
+  "session_count": 2
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chipspark/session-digest/contracts/transcript.schema.json",
+  "title": "session-digest normalized transcript (v1)",
+  "description": "两个适配器唯一的交换契约：宿主把会话读成这个形状交给 core，core 不认识任何宿主 API。Hermes 的 state.db 归一化、DSH 的 session.v4.jsonl.zstd 归一化都必须产出一模一样的形状。",
+  "type": "object",
+  "required": ["v", "source", "session_count", "sessions"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 1, "description": "transcript 契约版本" },
+    "source": {
+      "type": "object",
+      "required": ["host"],
+      "additionalProperties": true,
+      "properties": {
+        "host": { "type": "string", "enum": ["hermes", "dsh"] },
+        "profile": { "type": "string", "description": "profile 名（可选，仅用于日志与排障）" },
+        "store": { "type": "string", "description": "数据源路径或描述（可选，便于排障；开源仓库里不要提交真路径）" },
+        "window_hours": { "type": "number" }
+      }
+    },
+    "session_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "sessions 数组长度，冗余字段便于 core 做一致性校验"
+    },
+    "sessions": {
+      "type": "array",
+      "description": "按 last_at 倒序，越新的会话越靠前",
+      "items": {
+        "type": "object",
+        "required": ["session_id", "chat_type", "title", "last_at", "user_texts"],
+        "additionalProperties": false,
+        "properties": {
+          "session_id": { "type": "string", "description": "宿主侧会话 id，只用于去重与排障" },
+          "chat_id": { "type": ["string", "null"], "description": "hermes 的 chat_id；dsh 为 null" },
+          "chat_type": {
+            "type": "string",
+            "description": "hermes: dm/group；dsh: session"
+          },
+          "title": { "type": "string", "maxLength": 200 },
+          "last_at": {
+            "type": ["number", "string"],
+            "description": "hermes 为 epoch 秒；dsh 为 epoch 毫秒整数或 ISO8601 字符串，core 不解析，只透传给提示词前被丢弃"
+          },
+          "user_texts": {
+            "type": "array",
+            "description": "该会话里用户自己说的话，按时间正序；每项在适配器侧已截断到 200 字符",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

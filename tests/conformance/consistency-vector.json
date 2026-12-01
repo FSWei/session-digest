@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "_comment": "双端一致性向量。each case: {name, transcript, cfg, expect:{ok, selected_ids|reason, texts?}}。窗口/排除/条数过滤后的 session_id 必须两端一致（规范 §9.1 的 digest 版本）。",
+  "now": 1796129000,
+  "cases": [
+    {
+      "name": "window-and-exclude-and-cap",
+      "transcript": {
+        "v": 1,
+        "source": { "host": "hermes" },
+        "session_count": 5,
+        "sessions": [
+          { "session_id": "s1", "chat_id": "dm-a", "chat_type": "dm", "title": "t1", "last_at": 1796128400, "user_texts": ["a1", "a2"] },
+          { "session_id": "s2", "chat_id": "group-b", "chat_type": "group", "title": "t2", "last_at": 1796121800, "user_texts": ["b1"] },
+          { "session_id": "s3", "chat_id": "dm-a", "chat_type": "dm", "title": "old", "last_at": 1796039000, "user_texts": ["too old"] },
+          { "session_id": "s4", "chat_id": "excluded", "chat_type": "group", "title": "ex", "last_at": 1796128700, "user_texts": ["blocked"] },
+          { "session_id": "s5", "chat_id": "dm-a", "chat_type": "dm", "title": "one", "last_at": 1796128880, "user_texts": ["x"] }
+        ]
+      },
+      "cfg": { "window_hours": 6, "max_sessions": 8, "max_messages_per_session": 12, "exclude_chat_ids": ["excluded"] },
+      "expect": { "ok": true, "selected_ids": ["s1", "s2"] }
+    },
+    {
+      "name": "max-sessions-cap-keeps-newest",
+      "transcript": {
+        "v": 1,
+        "source": { "host": "dsh" },
+        "session_count": 3,
+        "sessions": [
+          { "session_id": "n1", "chat_id": null, "chat_type": "session", "title": "newest", "last_at": 1796128900, "user_texts": ["newest body"] },
+          { "session_id": "n2", "chat_id": null, "chat_type": "session", "title": "middle", "last_at": 1796125000, "user_texts": ["middle body"] },
+          { "session_id": "n3", "chat_id": null, "chat_type": "session", "title": "oldest", "last_at": 1796121000, "user_texts": ["oldest body"] }
+        ]
+      },
+      "cfg": { "window_hours": 6, "max_sessions": 2 },
+      "expect": { "ok": true, "selected_ids": ["n1", "n2"] }
+    },
+    {
+      "name": "per-session-tail-then-chronological",
+      "transcript": {
+        "v": 1,
+        "source": { "host": "hermes" },
+        "session_count": 1,
+        "sessions": [
+          {
+            "session_id": "tail",
+            "chat_id": "dm-x",
+            "chat_type": "dm",
+            "title": "tail test",
+            "last_at": 1796128900,
+            "user_texts": ["m1", "m2", "m3", "m4", "m5"]
+          }
+        ]
+      },
+      "cfg": { "window_hours": 6, "max_messages_per_session": 2 },
+      "expect": { "ok": true, "selected_ids": ["tail"], "texts": ["m4", "m5"] }
+    },
+    {
+      "name": "everything-filtered-is-no-sessions-not-empty-digest",
+      "transcript": {
+        "v": 1,
+        "source": { "host": "hermes" },
+        "session_count": 2,
+        "sessions": [
+          { "session_id": "e1", "chat_id": "dm-a", "chat_type": "dm", "title": "old", "last_at": 1796000000, "user_texts": ["ancient"] },
+          { "session_id": "e2", "chat_id": "excluded", "chat_type": "dm", "title": "blocked", "last_at": 1796128900, "user_texts": ["blocked body"] }
+        ]
+      },
+      "cfg": { "window_hours": 6, "exclude_chat_ids": ["excluded"] },
+      "expect": { "ok": true, "reason": "no-sessions" }
+    }
+  ]
+}

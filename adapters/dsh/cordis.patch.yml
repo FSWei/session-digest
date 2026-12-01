@@ -1,0 +1,26 @@
+# session-digest · DSH bundle patch
+#
+# 安装（开发期软链，不要用 file:）：
+#   plugin_manager install_bundle  target=<仓库绝对路径>/adapters/dsh
+# 生效：重启 DSH（provider 是进程内 require），新会话里执行 /session-digest help。
+#
+# 新增条目必须写在 insert: 下面；裸写 `- id:` 会被静默丢弃（2026-12-01 实测踩坑）。
+- insert:
+    - id: session-digest
+      name: '@chipspark/dsh-plugin-session-digest'
+      config:
+        # 数据根：digest.json / archive.jsonl / 锁都在这下面。留空 = $SESSION_DIGEST_HOME 或 ~/.session-digest
+        home: ''
+        # DSH 会话存储根。留空 = $DSH_HOME/sessions（本机实测为 D:\dsh\sessions）
+        sessionsRoot: ''
+        # Python 解释器。留空 = Windows: python / 其他: python3
+        python: ''
+        # 留空则用宿主默认模型（ctx.get('agentDefaultModel').currentSelection()）
+        provider: ''
+        model: ''
+        maxTokens: 1200
+        # turn-end = 每轮结束后台跑一次（DSH 的 on_session_end 对应物）；off = 只保留命令与 cron
+        trigger: turn-end
+        # 进程内去抖分钟数；core 自己还会按 timer_min_gap_minutes 再闸一次
+        debounceMinutes: 10
+        includeSubagents: false

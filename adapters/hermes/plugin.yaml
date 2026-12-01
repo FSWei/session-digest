@@ -1,0 +1,12 @@
+name: session-digest
+version: 1.0.0
+description: >-
+  Cross-session digest — reads every session of this profile (read-only), keeps a
+  one-line "what he is doing" summary plus project tags in state/digest.json for
+  other plugins to consume. Runs on a timer and after session end. Standalone:
+  produces the file even if nobody reads it; never raises into the host.
+  Thin adapter: all rules, prompts, archiving and locking live in digest_core.
+author: Chipspark
+hooks:
+  - on_session_end
+

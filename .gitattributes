@@ -1,0 +1,8 @@
+# 统一 LF：仓库是跨平台的（Hermes 在 Linux、DSH 在 Windows），
+# 别让 CRLF 混进 .py/.js/.json/.md，否则 diff 和 hash 都不稳。
+* text=auto eol=lf
+
+# 二进制（本仓库目前没有，留给未来）
+*.png binary
+*.jpg binary
+*.zstd binary

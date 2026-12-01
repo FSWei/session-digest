@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "_comment": "模拟 Hermes 侧 state.db 归一化之后的输入。真实数据不入库，全部新写。",
+  "now": 1796129000,
+  "source_rows": [
+    {
+      "session_id": "hermes-s1",
+      "chat_id": "oc_alice_dm",
+      "chat_type": "dm",
+      "title": "双端插件改造",
+      "last_at_offset": 600,
+      "user_texts": [
+        "把 session-digest 拆成 core + 两个 adapter",
+        "DSH 那边会话存储到底长什么样，先实测再写代码"
+      ]
+    },
+    {
+      "session_id": "hermes-s2",
+      "chat_id": "oc_team_group",
+      "chat_type": "group",
+      "title": "STM32 小车",
+      "last_at_offset": 7200,
+      "user_texts": [
+        "明天把小车 PID 参数再调一版",
+        "摄像头支架打印件到了吗"
+      ]
+    },
+    {
+      "session_id": "hermes-s3",
+      "chat_id": "oc_alice_dm",
+      "chat_type": "dm",
+      "title": "旧会话",
+      "last_at_offset": 90000,
+      "user_texts": ["这条在 6 小时窗口外，应该被丢掉"]
+    },
+    {
+      "session_id": "hermes-s4",
+      "chat_id": "oc_excluded",
+      "chat_type": "group",
+      "title": "排除名单里的群",
+      "last_at_offset": 300,
+      "user_texts": ["这个 chat 在 exclude_chat_ids 里，不该进摘要"]
+    },
+    {
+      "session_id": "hermes-s5",
+      "chat_id": "oc_alice_dm",
+      "chat_type": "dm",
+      "title": "只有一句话",
+      "last_at_offset": 120,
+      "user_texts": ["x"]
+    }
+  ]
+}

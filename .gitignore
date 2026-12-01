@@ -1,0 +1,34 @@
+# ---- 运行期数据（绝不入库）----
+state/
+logs/
+config.json
+adapters/hermes/state/
+adapters/hermes/logs/
+adapters/hermes/config.json
+*.log
+last-run
+*.lock
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+.pytest_cache/
+
+# ---- Node ----
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+*.tgz
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地临时 ----
+tmp/
+*.tmp
